@@ -1,6 +1,8 @@
 import './App.css'
 import Navigation from './components/NavigationBar.jsx'
 import Hero from './components/Hero.jsx'
+import SneakerList from './components/SneakerList.jsx'
+import Footer from './components/Footer.jsx'
 
 function App() {
 
@@ -10,9 +12,12 @@ function App() {
 <Navigation/>
 
 <Hero/>
-
+<SneakerList/>
+  
+  <Footer/>
     </div>      
-  )
+  
+)
 
 
 }

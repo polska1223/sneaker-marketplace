@@ -1,0 +1,33 @@
+.sneakerlist {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+.sneakerlist h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.sneakerGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3rem;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .sneakerGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem;
+    }
+}
+
+/* Mobiel */
+@media (max-width: 600px) {
+    .sneakerGrid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
