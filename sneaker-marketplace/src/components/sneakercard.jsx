@@ -1,4 +1,6 @@
 import '../Styling/SneakerCard.css'
+import { Link } from 'react-router-dom'
+
 
 function SneakerCard( { sneaker }){
 return(
@@ -10,7 +12,9 @@ return(
 <p>{sneaker.condition}</p>
 <strong>{sneaker.description}</strong>
 <strong>€ {sneaker.price}</strong>
-<button>bekijk advertentie</button>
+<Link to={`/sneakers/${sneaker.id}`}>
+    Bekijk advertentie
+</Link>
 
 
 
