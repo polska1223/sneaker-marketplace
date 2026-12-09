@@ -1,6 +1,7 @@
-import { useParams } from "react-router-dom"
+import { useParams, Link } from "react-router-dom"
 import { useState, useEffect } from 'react'
 import { supabase } from '../lib/supabase'
+import '../Styling/SneakerDetail.css'
 
 
 function SneakerDetail() {
@@ -32,19 +33,36 @@ if (!sneaker) {
     return <p>Sneaker wordt geladen...</p>
 }
     return (
-        <section className="sneakerDetails">
-         <h2>Sneaker details</h2>
-         <img src={sneaker.image_url} alt={sneaker.Name} />
-         <h2>{sneaker.Name}</h2>
-         <p>{sneaker.brand}</p>
-         <p>{sneaker.size}</p>
-         <p>{sneaker.condition}</p>
-         <strong>{sneaker.description}</strong>
-         <strong>€ {sneaker.price}</strong>
-        
-        </section>
-    
+    <section className="sneakerDetails">
 
+        <Link className="backLink" to="/">
+            ← Terug naar sneakers
+        </Link>
+
+        <div className="detailcontainer">
+
+            <div className="detailimage">
+                <img src={sneaker.image_url} alt={sneaker.Name} />
+            </div>
+
+            <div className="Detailinfo">
+                <h2>{sneaker.Name}</h2>
+                <strong>€ {sneaker.price}</strong>
+
+                <p>Merk: {sneaker.brand}</p>
+                <p>Maat: {sneaker.size}</p>
+                <p>Conditie: {sneaker.condition}</p>
+
+                <h3>Beschrijving</h3>
+                <p>{sneaker.description}</p>
+
+                <button>Reserveer sneaker</button>
+                <button>Toevoegen aan favorieten</button>
+            </div>
+
+        </div>
+
+    </section>
 )
 
 }
