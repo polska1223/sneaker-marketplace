@@ -1,4 +1,4 @@
-
+import { Link } from 'react-router-dom'
 
 function Navigation() {
 
@@ -9,6 +9,7 @@ function Navigation() {
         <li><a href=''>Sneakers</a></li>
         <li><a href=''>Verkopen</a></li>
         <li><a href=''>Inloggen</a></li>
+        <li><Link to="/register">Registreren</Link></li>
 </ul>
     
 

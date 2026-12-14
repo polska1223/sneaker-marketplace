@@ -4,6 +4,7 @@ import Footer from './components/Footer.jsx'
 import Home from './pages/Home.jsx'
 import SneakerDetail from './pages/SneakerDetail.jsx'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import Register from './pages/Register.jsx'
 
 function App() {
 
@@ -15,6 +16,7 @@ function App() {
   
   <Route path="/" element={<Home />} />
   <Route path="/sneakers/:id" element={<SneakerDetail />} />
+  <Route path="/register" element={<Register />} />
  </Routes>
   
   <Footer/>
