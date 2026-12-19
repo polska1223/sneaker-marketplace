@@ -1,0 +1,110 @@
+.loginPage {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f5f5f5;
+    padding: 60px 20px;
+}
+
+.loginContainer {
+    width: 100%;
+    max-width: 480px;
+    box-sizing: border-box;
+    background-color: white;
+    padding: 40px;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+}
+
+.loginContainer h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #111111;
+}
+
+.loginContainer p {
+    color: #666666;
+    margin-bottom: 25px;
+}
+
+.loginContainer form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.loginContainer label {
+    font-weight: 600;
+    color: #111111;
+}
+
+.loginContainer input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.loginContainer input:focus {
+    outline: 2px solid #C5F82A;
+    border-color: #C5F82A;
+}
+
+.loginButton {
+    background-color: #C5F82A;
+    color: black;
+    padding: 15px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.loginButton:hover {
+    background-color: #b4e322;
+}
+
+.loginButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.loginContainer .loginError {
+    color: #b91c1c;
+    background-color: #fee2e2;
+    padding: 12px;
+    border-radius: 6px;
+    margin: 0;
+}
+
+.registerLink {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.registerLink a {
+    color: black;
+    font-weight: bold;
+}
+
+.loginBack {
+    display: block;
+    text-align: center;
+    color: #555555;
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .loginContainer {
+        padding: 25px;
+    }
+
+    .loginContainer h1 {
+        font-size: 26px;
+    }
+}
