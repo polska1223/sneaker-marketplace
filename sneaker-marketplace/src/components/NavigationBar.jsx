@@ -41,9 +41,9 @@ function Navigation() {
                 {user ? (
                     <>
                         <li>
-                            <span className="navUsername">
-                                {user.user_metadata?.username || user.email}
-                            </span>
+                            <Link to="/profile" className="navUsername">
+                                   {user.user_metadata?.username || user.email}
+                            </Link>
                         </li>
 
                         <li>

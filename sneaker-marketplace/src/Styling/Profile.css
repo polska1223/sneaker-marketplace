@@ -1,0 +1,68 @@
+.profilePage {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f5f5f5;
+    padding: 60px 20px;
+}
+
+.profileContainer {
+    width: 100%;
+    max-width: 600px;
+    box-sizing: border-box;
+    background-color: white;
+    padding: 40px;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+}
+
+.profileContainer h1 {
+    font-size: 32px;
+    color: #171717;
+    margin-bottom: 10px;
+}
+
+.profileContainer p {
+    color: #666666;
+}
+
+.profileAvatar {
+    width: 100px;
+    height: 100px;
+    background-color: #C5F82A;
+    color: #171717;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    font-weight: bold;
+    margin: 30px auto;
+}
+
+.profileInformation {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.profileInformation label {
+    font-weight: bold;
+    color: #171717;
+}
+
+.profileInformation p {
+    background-color: #f5f5f5;
+    padding: 15px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    margin: 0 0 15px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .profileContainer {
+        padding: 25px;
+    }
+}
