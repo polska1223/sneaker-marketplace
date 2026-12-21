@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Register from './pages/Register.jsx'
 import Login from "./pages/Login";
 import Profile from "./pages/Profile";
+import PublicProfile from "./pages/PublicProfile";
 
 function App() {
 
@@ -21,6 +22,7 @@ function App() {
   <Route path="/register" element={<Register />} />
   <Route path="/login" element={<Login />} />
   <Route path="/profile" element={<Profile />} />
+  <Route path="/profile/:id" element={<PublicProfile />} />
  </Routes>
   
   <Footer/>

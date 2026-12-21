@@ -66,3 +66,59 @@
         padding: 25px;
     }
 }
+
+.profileAvatar {
+    overflow: hidden;
+}
+
+.profileAvatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profileContainer form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.profileContainer input,
+.profileContainer textarea {
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.profileContainer textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.profileContainer label {
+    font-weight: bold;
+}
+
+.profileButton {
+    background-color: #C5F82A;
+    color: #171717;
+    padding: 15px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.profileButton:hover {
+    background-color: #b4e322;
+}
+
+.profileContainer h2 {
+    margin-top: 30px;
+}
+
+.profileContainer a {
+    color: #171717;
+}
