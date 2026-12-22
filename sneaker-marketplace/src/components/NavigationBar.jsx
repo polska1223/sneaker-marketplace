@@ -37,6 +37,7 @@ function Navigation() {
                 <li><Link to="/">Home</Link></li>
                 <li><Link to="/">Sneakers</Link></li>
                 <li><a href="">Verkopen</a></li>
+                <Link to="/sell">Verkopen</Link>
 
                 {user ? (
                     <>

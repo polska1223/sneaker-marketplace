@@ -8,6 +8,7 @@ import Register from './pages/Register.jsx'
 import Login from "./pages/Login";
 import Profile from "./pages/Profile";
 import PublicProfile from "./pages/PublicProfile";
+import Sell from "./pages/Sell";
 
 function App() {
 
@@ -23,6 +24,7 @@ function App() {
   <Route path="/login" element={<Login />} />
   <Route path="/profile" element={<Profile />} />
   <Route path="/profile/:id" element={<PublicProfile />} />
+  <Route path="/sell" element={<Sell />} />
  </Routes>
   
   <Footer/>
