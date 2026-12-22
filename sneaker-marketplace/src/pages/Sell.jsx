@@ -6,6 +6,8 @@ import "../Styling/Sell.css";
 function Sell() {
     const navigate = useNavigate();
     const [user, setUser] = useState(null);
+    const [message, setMessage] = useState("");
+    const [saving, setSaving] = useState(false);
 
     useEffect(() => {
         async function checkUser() {
@@ -22,9 +24,47 @@ function Sell() {
         checkUser();
     }, [navigate]);
 
-    function handleSubmit(e) {
+    async function handleSubmit(e) {
         e.preventDefault();
-        alert("Formulier ingevuld!");
+        setSaving(true);
+        setMessage("");
+
+        const form = new FormData(e.target);
+        const file = form.get("image");
+        const path = `${user.id}/${crypto.randomUUID()}-${file.name}`;
+
+        const { error: uploadError } = await supabase.storage
+            .from("sneakers")
+            .upload(path, file);
+
+        if (uploadError) {
+            setMessage(uploadError.message);
+            setSaving(false);
+            return;
+        }
+
+        const { data } = supabase.storage
+            .from("sneakers")
+            .getPublicUrl(path);
+
+        const { error } = await supabase.from("Sneakers").insert({
+            Name: form.get("name"),
+            brand: form.get("brand"),
+            price: Number(form.get("price")),
+            size: Number(form.get("size")),
+            condition: form.get("condition"),
+            description: form.get("description"),
+            image_url: data.publicUrl,
+            user_id: user.id
+        });
+
+        if (error) {
+            setMessage(error.message);
+            setSaving(false);
+            return;
+        }
+
+        navigate("/");
     }
 
     if (!user) return <p>Laden...</p>;
@@ -39,19 +79,19 @@ function Sell() {
                 <form onSubmit={handleSubmit}>
 
                     <label>Naam</label>
-                    <input type="text" required />
+                    <input name="name" type="text" required />
 
                     <label>Merk</label>
-                    <input type="text" required />
+                    <input name="brand" type="text" required />
 
                     <label>Prijs (€)</label>
-                    <input type="number" min="1" step="0.01" required />
+                    <input name="price" type="number" min="1" step="0.01" required />
 
                     <label>Maat</label>
-                    <input type="number" min="20" max="55" step="0.5" required />
+                    <input name="size" type="number" min="20" max="55" step="0.5" required />
 
                     <label>Conditie</label>
-                    <select required>
+                    <select name="condition" required>
                         <option value="">Kies een conditie</option>
                         <option>Nieuw</option>
                         <option>Zo goed als nieuw</option>
@@ -60,14 +100,21 @@ function Sell() {
                     </select>
 
                     <label>Beschrijving</label>
-                    <textarea required />
+                    <textarea name="description" required />
 
                     <label>Afbeelding</label>
-                    <input type="file" accept="image/*" required />
+                    <input
+                        name="image"
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        required
+                    />
 
-                    <button type="submit">
-                        Advertentie plaatsen
+                    <button type="submit" disabled={saving}>
+                        {saving ? "Bezig met plaatsen..." : "Advertentie plaatsen"}
                     </button>
+
+                    <p>{message}</p>
 
                 </form>
             </div>
