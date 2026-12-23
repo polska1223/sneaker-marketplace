@@ -9,6 +9,7 @@ import Login from "./pages/Login";
 import Profile from "./pages/Profile";
 import PublicProfile from "./pages/PublicProfile";
 import Sell from "./pages/Sell";
+import EditSneaker from "./pages/EditSneaker";
 
 function App() {
 
@@ -25,6 +26,7 @@ function App() {
   <Route path="/profile" element={<Profile />} />
   <Route path="/profile/:id" element={<PublicProfile />} />
   <Route path="/sell" element={<Sell />} />
+  <Route path="/edit-sneaker/:id" element={<EditSneaker />} />
  </Routes>
   
   <Footer/>

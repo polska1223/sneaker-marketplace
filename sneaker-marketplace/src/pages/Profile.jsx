@@ -20,6 +20,27 @@ function Profile() {
 
     async function getProfile() {
         const { data: { user } } = await supabase.auth.getUser();
+async function deleteSneaker(id) {
+    if (!window.confirm("Weet je zeker dat je deze advertentie wilt verwijderen?")) {
+        return;
+    }
+
+    const { data, error } = await supabase
+        .from("Sneakers")
+        .delete()
+        .eq("id", id)
+        .eq("user_id", user.id)
+        .select("id")
+        .single();
+
+    if (error || !data) {
+        alert("Verwijderen mislukt.");
+        return;
+    }
+
+    setSneakers(sneakers.filter((sneaker) => sneaker.id !== id));
+}
+
 
         if (!user) {
             navigate("/login");
@@ -164,12 +185,32 @@ function Profile() {
                 )}
 
                 {sneakers.map((sneaker) => (
-                    <div key={sneaker.id}>
-                        <Link to={`/sneakers/${sneaker.id}`}>
-                            {sneaker.Name} - € {sneaker.price}
-                        </Link>
-                    </div>
-                ))}
+    <div className="myAdvertisement" key={sneaker.id}>
+
+        <Link to={`/sneakers/${sneaker.id}`}>
+            {sneaker.Name} - € {sneaker.price}
+        </Link>
+
+        <div className="advertisementActions">
+
+            <Link
+                className="editButton"
+                to={`/edit-sneaker/${sneaker.id}`}
+            >
+                Bewerken
+            </Link>
+
+            <button
+                className="deleteButton"
+                onClick={() => deleteSneaker(sneaker.id)}
+            >
+                Verwijderen
+            </button>
+
+        </div>
+
+    </div>
+))}
             </div>
         </section>
     );
