@@ -1,6 +1,6 @@
 import '../Styling/SneakerCard.css'
 import { Link } from 'react-router-dom'
-
+import FavoriteButton from "./FavoriteButton";
 
 function SneakerCard( { sneaker }){
 return(
@@ -15,6 +15,7 @@ return(
 <Link to={`/sneakers/${sneaker.id}`}>
     Bekijk advertentie
 </Link>
+<FavoriteButton sneakerId={sneaker.id} />
 
 
 

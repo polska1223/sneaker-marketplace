@@ -2,6 +2,7 @@ import { useParams, Link } from "react-router-dom"
 import { useState, useEffect } from 'react'
 import { supabase } from '../lib/supabase'
 import '../Styling/SneakerDetail.css'
+import FavoriteButton from "../components/FavoriteButton";
 
 
 function SneakerDetail() {
@@ -57,7 +58,7 @@ if (!sneaker) {
                 <p>{sneaker.description}</p>
 
                 <button>Reserveer sneaker</button>
-                <button>Toevoegen aan favorieten</button>
+                <FavoriteButton sneakerId={sneaker.id} />
             </div>
 
         </div>
