@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import { supabase } from '../lib/supabase'
 import '../Styling/SneakerDetail.css'
 import FavoriteButton from "../components/FavoriteButton";
-
+import Comments from "../components/Comments";
 
 function SneakerDetail() {
    const { id } = useParams()
@@ -59,6 +59,8 @@ if (!sneaker) {
 
                 <button>Reserveer sneaker</button>
                 <FavoriteButton sneakerId={sneaker.id} />
+
+                <Comments sneakerId={sneaker.id} />
             </div>
 
         </div>
