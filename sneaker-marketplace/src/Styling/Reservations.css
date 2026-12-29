@@ -1,0 +1,47 @@
+.reservationsPage {
+    max-width: 65rem;
+    margin: auto;
+    padding: 3rem 1rem;
+}
+
+.reservationCard {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    background-color: white;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+    border-radius: 0.75rem;
+}
+
+.reservationCard img {
+    width: 10rem;
+    height: 8rem;
+    object-fit: cover;
+    border-radius: 0.5rem;
+}
+
+.reservationCard a {
+    text-decoration: none;
+    color: #171717;
+}
+
+.reserveButton {
+    background-color: #C5F82A;
+    color: #171717;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.reserveButton:hover {
+    background-color: #b4e322;
+}
+
+.reserveButton:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}

@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase'
 import '../Styling/SneakerDetail.css'
 import FavoriteButton from "../components/FavoriteButton";
 import Comments from "../components/Comments";
+import ReserveButton from "../components/ReserveButton";
 
 function SneakerDetail() {
    const { id } = useParams()
@@ -61,6 +62,7 @@ if (!sneaker) {
                 <FavoriteButton sneakerId={sneaker.id} />
 
                 <Comments sneakerId={sneaker.id} />
+                <ReserveButton sneaker={sneaker} />
             </div>
 
         </div>
