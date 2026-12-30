@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import "../Styling/Sell.css";
+import AuthenticityForm from "../components/AuthenticityForm";
 
 function EditSneaker() {
     const { id } = useParams();
@@ -9,6 +10,7 @@ function EditSneaker() {
 
     const [sneaker, setSneaker] = useState(null);
     const [message, setMessage] = useState("");
+    const [saving, setSaving] = useState(false);
 
     useEffect(() => {
         async function getSneaker() {
@@ -46,7 +48,55 @@ function EditSneaker() {
 
     async function handleSubmit(e) {
         e.preventDefault();
+        setSaving(true);
+        setMessage("");
 
+        const form = new FormData(e.target);
+
+        const { data: { user } } = await supabase.auth.getUser();
+
+        if (!user) {
+            navigate("/login");
+            return;
+        }
+
+        // Extra foto's ophalen
+        const extraFiles = form
+            .getAll("extra_images")
+            .filter((file) => file.size > 0);
+
+        // Bestaande foto's behouden
+        const extraImages = [...(sneaker.extra_images || [])];
+
+        if (extraImages.length + extraFiles.length > 5) {
+            setMessage("Je mag maximaal 5 extra foto's hebben.");
+            setSaving(false);
+            return;
+        }
+
+        // Nieuwe foto's uploaden
+        for (const file of extraFiles) {
+            const path =
+                `${user.id}/${crypto.randomUUID()}-${file.name}`;
+
+            const { error } = await supabase.storage
+                .from("sneakers")
+                .upload(path, file);
+
+            if (error) {
+                setMessage(error.message);
+                setSaving(false);
+                return;
+            }
+
+            const { data } = supabase.storage
+                .from("sneakers")
+                .getPublicUrl(path);
+
+            extraImages.push(data.publicUrl);
+        }
+
+        // Advertentie aanpassen
         const { data, error } = await supabase
             .from("Sneakers")
             .update({
@@ -55,14 +105,24 @@ function EditSneaker() {
                 price: Number(sneaker.price),
                 size: Number(sneaker.size),
                 condition: sneaker.condition,
-                description: sneaker.description
+                description: sneaker.description,
+
+                extra_images: extraImages,
+                original_box: form.has("original_box"),
+                proof_of_purchase: form.has("proof_of_purchase"),
+                label_checked: form.has("label_checked"),
+                stitching_checked: form.has("stitching_checked"),
+                logo_checked: form.has("logo_checked"),
+                sole_checked: form.has("sole_checked")
             })
             .eq("id", id)
+            .eq("user_id", user.id)
             .select("id")
             .single();
 
         if (error || !data) {
             setMessage("Advertentie aanpassen mislukt.");
+            setSaving(false);
             return;
         }
 
@@ -139,8 +199,17 @@ function EditSneaker() {
                         required
                     />
 
-                    <button type="submit">
-                        Wijzigingen opslaan
+                    <AuthenticityForm sneaker={sneaker} />
+
+                    <p>
+                        Aantal bestaande extra foto's:
+                        {" "}{sneaker.extra_images?.length || 0}/5
+                    </p>
+
+                    <button type="submit" disabled={saving}>
+                        {saving
+                            ? "Bezig met opslaan..."
+                            : "Wijzigingen opslaan"}
                     </button>
 
                     <p>{message}</p>

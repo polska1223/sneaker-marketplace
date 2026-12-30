@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import "../Styling/Sell.css";
+import AuthenticityForm from "../components/AuthenticityForm";
 
 function Sell() {
     const navigate = useNavigate();
@@ -25,38 +26,51 @@ function Sell() {
     }, [navigate]);
 
     async function handleSubmit(e) {
-        e.preventDefault();
-        setSaving(true);
-        setMessage("");
+    e.preventDefault();
+    setSaving(true);
+    setMessage("");
 
-        const form = new FormData(e.target);
-        const file = form.get("image");
-        const path = `${user.id}/${crypto.randomUUID()}-${file.name}`;
+    const form = new FormData(e.target);
 
-        const { error: uploadError } = await supabase.storage
+    const file = form.get("image");
+
+    const extraFiles = form
+        .getAll("extra_images")
+        .filter((file) => file.size > 0);
+
+    if (extraFiles.length > 5) {
+        setMessage("Je mag maximaal 5 extra foto's toevoegen.");
+        setSaving(false);
+        return;
+    }
+
+    // Hoofdafbeelding uploaden
+    const path = `${user.id}/${crypto.randomUUID()}-${file.name}`;
+
+    const { error: uploadError } = await supabase.storage
+        .from("sneakers")
+        .upload(path, file);
+
+    if (uploadError) {
+        setMessage(uploadError.message);
+        setSaving(false);
+        return;
+    }
+
+    const { data } = supabase.storage
+        .from("sneakers")
+        .getPublicUrl(path);
+
+    // Extra afbeeldingen uploaden
+    const extraImages = [];
+
+    for (const extraFile of extraFiles) {
+        const extraPath =
+            `${user.id}/${crypto.randomUUID()}-${extraFile.name}`;
+
+        const { error } = await supabase.storage
             .from("sneakers")
-            .upload(path, file);
-
-        if (uploadError) {
-            setMessage(uploadError.message);
-            setSaving(false);
-            return;
-        }
-
-        const { data } = supabase.storage
-            .from("sneakers")
-            .getPublicUrl(path);
-
-        const { error } = await supabase.from("Sneakers").insert({
-            Name: form.get("name"),
-            brand: form.get("brand"),
-            price: Number(form.get("price")),
-            size: Number(form.get("size")),
-            condition: form.get("condition"),
-            description: form.get("description"),
-            image_url: data.publicUrl,
-            user_id: user.id
-        });
+            .upload(extraPath, extraFile);
 
         if (error) {
             setMessage(error.message);
@@ -64,8 +78,41 @@ function Sell() {
             return;
         }
 
-        navigate("/");
+        const { data: extraData } = supabase.storage
+            .from("sneakers")
+            .getPublicUrl(extraPath);
+
+        extraImages.push(extraData.publicUrl);
     }
+
+    // Advertentie opslaan
+    const { error } = await supabase.from("Sneakers").insert({
+        Name: form.get("name"),
+        brand: form.get("brand"),
+        price: Number(form.get("price")),
+        size: Number(form.get("size")),
+        condition: form.get("condition"),
+        description: form.get("description"),
+        image_url: data.publicUrl,
+        user_id: user.id,
+
+        extra_images: extraImages,
+        original_box: form.has("original_box"),
+        proof_of_purchase: form.has("proof_of_purchase"),
+        label_checked: form.has("label_checked"),
+        stitching_checked: form.has("stitching_checked"),
+        logo_checked: form.has("logo_checked"),
+        sole_checked: form.has("sole_checked")
+    });
+
+    if (error) {
+        setMessage(error.message);
+        setSaving(false);
+        return;
+    }
+
+    navigate("/");
+}
 
     if (!user) return <p>Laden...</p>;
 
@@ -110,11 +157,14 @@ function Sell() {
                         required
                     />
 
+                     <AuthenticityForm />
+
                     <button type="submit" disabled={saving}>
                         {saving ? "Bezig met plaatsen..." : "Advertentie plaatsen"}
                     </button>
 
                     <p>{message}</p>
+
 
                 </form>
             </div>
